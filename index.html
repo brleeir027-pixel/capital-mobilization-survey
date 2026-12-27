@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Borrowing & Capital Mobilization Survey</title>
+  <title>Borrowing &amp; Capital Mobilization Survey</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -19,27 +19,25 @@
 
       <!-- Navigation Tabs -->
       <div class="flex flex-wrap gap-3 mt-6">
-        <button id="tabSurvey" onclick="switchTab('survey')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-sky-500 text-white shadow">
+        <button id="tabSurvey" type="button" onclick="switchTab('survey')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-sky-500 text-white shadow cursor-pointer">
           1. Answer Survey
         </button>
-        <button id="tabResults" onclick="switchTab('results')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-slate-700 text-slate-200 hover:bg-slate-600">
-          2. Live Analysis & Conclusions
+        <button id="tabResults" type="button" onclick="switchTab('results')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-slate-700 text-slate-200 hover:bg-slate-600 cursor-pointer">
+          2. Live Analysis &amp; Conclusions
         </button>
       </div>
     </div>
   </header>
 
   <main class="max-w-4xl mx-auto px-4 py-8">
-    <!-- Config Warning Banner -->
-    <div id="configWarning" class="hidden mb-6 p-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-sm">
-      <strong>Setup Needed:</strong> Replace <code>YOUR_SUPABASE_URL_HERE</code> and <code>YOUR_SUPABASE_ANON_KEY_HERE</code> inside <code>index.html</code> with your Supabase Project URL and public anon key.
-    </div>
+    <!-- Status / Error Banner -->
+    <div id="statusBanner" class="hidden mb-6 p-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-sm"></div>
 
     <!-- ==================== TAB 1: SURVEY FORM ==================== -->
     <section id="surveySection">
       <form id="surveyForm" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-8">
         <div class="p-4 rounded-xl bg-sky-50 border border-sky-100 text-sm text-slate-700">
-          <strong>Privacy & Consent:</strong> No names, emails, or company identifiers are collected. Responses are aggregated solely for empirical analysis and educational research.
+          <strong>Privacy &amp; Consent:</strong> No names, emails, or company identifiers are collected. Responses are aggregated solely for empirical analysis and educational research.
         </div>
 
         <!-- Section A -->
@@ -52,7 +50,7 @@
                 <option value="">Select role...</option>
                 <option>Corporate Finance / Treasury</option>
                 <option>Commercial / Investment Banking</option>
-                <option>Credit & Risk Management</option>
+                <option>Credit &amp; Risk Management</option>
                 <option>Accounting / Audit / Advisory</option>
                 <option>Fintech / Lending / Microfinance</option>
                 <option>Other Finance Role</option>
@@ -100,7 +98,7 @@
             </label>
             <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
               <input type="radio" name="primary_approach" value="Relationship & Collateral Driven" class="mt-1" />
-              <span class="text-sm"><strong>Relationship & Collateral Driven:</strong> Decide primarily based on available bank credit lines, lender relationships, and pledgeable collateral.</span>
+              <span class="text-sm"><strong>Relationship &amp; Collateral Driven:</strong> Decide primarily based on available bank credit lines, lender relationships, and pledgeable collateral.</span>
             </label>
           </div>
 
@@ -126,7 +124,7 @@
 
         <!-- Section D -->
         <div class="space-y-4">
-          <h2 class="text-lg font-bold text-slate-900 border-b pb-2">Part D: Risk Constraints & Practitioner Judgment</h2>
+          <h2 class="text-lg font-bold text-slate-900 border-b pb-2">Part D: Risk Constraints &amp; Practitioner Judgment</h2>
           <div>
             <label class="block text-sm font-medium mb-1">7. Single Biggest Barrier or Risk in Borrowing Decisions *</label>
             <select name="top_barrier" required class="w-full rounded-lg border border-slate-300 p-2.5 text-sm bg-white">
@@ -134,7 +132,7 @@
               <option>High Interest Rates / Tight Monetary Policy</option>
               <option>Cash Flow Uncertainty / Revenue Volatility</option>
               <option>Strict Collateral or Debt Covenants</option>
-              <option>FX Volatility & Currency Mismatch</option>
+              <option>FX Volatility &amp; Currency Mismatch</option>
               <option>Slow Regulatory / Credit Approval Process</option>
             </select>
           </div>
@@ -144,7 +142,7 @@
           </div>
         </div>
 
-        <button id="submitBtn" type="submit" class="w-full py-3.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-base shadow transition">
+        <button id="submitBtn" type="submit" class="w-full py-3.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-base shadow transition cursor-pointer">
           Submit Response
         </button>
         <p id="formMessage" class="text-center text-sm font-medium hidden"></p>
@@ -155,14 +153,17 @@
     <section id="resultsSection" class="hidden space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
         <div>
-          <h2 class="text-lg font-bold text-slate-900">Automated Survey Analysis & Conclusions</h2>
+          <h2 class="text-lg font-bold text-slate-900">Automated Survey Analysis &amp; Conclusions</h2>
           <p class="text-xs text-slate-500">Live calculations pulled directly from Supabase. Target sample: 30 finance professionals.</p>
         </div>
         <div class="flex gap-2">
-          <button onclick="loadAnalytics()" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">Refresh Data</button>
-          <button onclick="exportCSV()" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white">Download CSV</button>
+          <button type="button" onclick="loadAnalytics()" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">Refresh Data</button>
+          <button type="button" onclick="exportCSV()" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer">Download CSV</button>
         </div>
       </div>
+
+      <!-- Live Diagnostics Message -->
+      <div id="analyticsError" class="hidden p-4 rounded-xl bg-rose-50 border border-rose-300 text-rose-900 text-sm"></div>
 
       <!-- KPI Cards -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
@@ -209,7 +210,7 @@
 
       <!-- Automated Statistical Synthesis & Ensuing Conclusions -->
       <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-        <h3 class="text-base font-bold text-slate-900 border-b pb-2">Empirical Findings & Ensuing Conclusions</h3>
+        <h3 class="text-base font-bold text-slate-900 border-b pb-2">Empirical Findings &amp; Ensuing Conclusions</h3>
         <div id="conclusionsBox" class="space-y-3 text-sm text-slate-700 leading-relaxed">
           <p class="text-slate-400">Submit at least one response to generate automated findings and conclusions.</p>
         </div>
@@ -227,14 +228,28 @@
 
   <script>
     // ========================================================
-    // PASTE YOUR SUPABASE KEYS BELOW (Keep the quotes!)
+    // SUPABASE CONFIGURATION (ALREADY FILLED IN FOR YOU)
     // ========================================================
     const SUPABASE_URL = "https://kkpntecshkkhvpydyoin.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_Mlt5h3HP7L0ANHO8KjbHgQ_6oJKWqH3";
+    const SUPABASE_ANON_KEY = "sb_publishable_Mlt5h3HP7L0ANH08KjbHgQ_6oJKWqH3";
 
-    const isConfigured = !SUPABASE_URL.includes("YOUR_SUPABASE") && !SUPABASE_ANON_KEY.includes("YOUR_SUPABASE");
-    if (!isConfigured) document.getElementById("configWarning").classList.remove("hidden");
-    const db = isConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+    let db = null;
+    const statusBanner = document.getElementById("statusBanner");
+
+    function showBanner(msg) {
+      statusBanner.innerHTML = msg;
+      statusBanner.classList.remove("hidden");
+    }
+
+    try {
+      if (window.supabase && typeof window.supabase.createClient === "function") {
+        db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      } else {
+        showBanner("<strong>Connection Warning:</strong> Could not load the Supabase library. Please check your internet connection and refresh.");
+      }
+    } catch (err) {
+      showBanner("<strong>Configuration Error:</strong> " + err.message);
+    }
 
     // Build Likert Scale Rows Dynamically
     const DRIVERS = [
@@ -268,11 +283,11 @@
       document.getElementById("surveySection").classList.toggle("hidden", !isSurvey);
       document.getElementById("resultsSection").classList.toggle("hidden", isSurvey);
       document.getElementById("tabSurvey").className = isSurvey
-        ? "px-4 py-2 rounded-lg text-sm font-semibold bg-sky-500 text-white shadow"
-        : "px-4 py-2 rounded-lg text-sm font-semibold bg-slate-700 text-slate-200 hover:bg-slate-600";
+        ? "px-4 py-2 rounded-lg text-sm font-semibold bg-sky-500 text-white shadow cursor-pointer"
+        : "px-4 py-2 rounded-lg text-sm font-semibold bg-slate-700 text-slate-200 hover:bg-slate-600 cursor-pointer";
       document.getElementById("tabResults").className = !isSurvey
-        ? "px-4 py-2 rounded-lg text-sm font-semibold bg-sky-500 text-white shadow"
-        : "px-4 py-2 rounded-lg text-sm font-semibold bg-slate-700 text-slate-200 hover:bg-slate-600";
+        ? "px-4 py-2 rounded-lg text-sm font-semibold bg-sky-500 text-white shadow cursor-pointer"
+        : "px-4 py-2 rounded-lg text-sm font-semibold bg-slate-700 text-slate-200 hover:bg-slate-600 cursor-pointer";
       if (!isSurvey) loadAnalytics();
     }
 
@@ -281,8 +296,10 @@
       e.preventDefault();
       const msg = document.getElementById("formMessage");
       const btn = document.getElementById("submitBtn");
+      msg.classList.remove("hidden");
+
       if (!db) {
-        msg.textContent = "Please add your Supabase URL and Anon Key first.";
+        msg.textContent = "Database is not connected yet. Please refresh the page.";
         msg.className = "text-center text-sm font-medium text-rose-600";
         return;
       }
@@ -314,7 +331,7 @@
         msg.className = "text-center text-sm font-medium text-rose-600";
       } else {
         e.target.reset();
-        msg.innerHTML = 'Thank you! Your response has been recorded. <button type="button" onclick="switchTab(\'results\')" class="underline text-sky-700 font-bold ml-1">View Live Analysis →</button>';
+        msg.innerHTML = 'Thank you! Your response has been recorded. <button type="button" onclick="switchTab(\'results\')" class="underline text-sky-700 font-bold ml-1 cursor-pointer">View Live Analysis →</button>';
         msg.className = "text-center text-sm font-medium text-emerald-700";
       }
     });
@@ -336,10 +353,11 @@
     }
 
     function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({ "&":"&","<":"<",">":">",'"':""","'":"'" }[m]));
+      return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     }
 
     function renderChart(id, type, labels, data, colors, extraOptions = {}) {
+      if (typeof Chart === "undefined") return;
       if (charts[id]) charts[id].destroy();
       charts[id] = new Chart(document.getElementById(id), {
         type,
@@ -349,9 +367,22 @@
     }
 
     async function loadAnalytics() {
-      if (!db) return;
+      const errBox = document.getElementById("analyticsError");
+      errBox.classList.add("hidden");
+      if (!db) {
+        errBox.innerHTML = "<strong>Database not connected.</strong> Please refresh the page.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
       const { data, error } = await db.from("borrowing_survey").select("*").order("created_at", { ascending: false });
-      if (error || !data) return;
+      if (error) {
+        errBox.innerHTML = `<strong>Supabase Error:</strong> ${escapeHtml(error.message)}<br><span class="text-xs">Tip: If this says the table does not exist, open Supabase -> SQL Editor inside your <strong>borrowing-survey</strong> project and run the Step 1 SQL script once.</span>`;
+        errBox.classList.remove("hidden");
+        return;
+      }
+      if (!data) return;
+
       latestRows = data;
       const n = data.length;
 
@@ -370,7 +401,6 @@
         return { label: d.label, ...stats };
       }).sort((a, b) => b.mean - a.mean);
 
-      // Update KPI Cards
       const topApp = approaches[0];
       const topDrv = driverStats[0];
       const lowDrv = driverStats[driverStats.length - 1];
@@ -381,13 +411,11 @@
       document.getElementById("kpiDriver").textContent = `${topDrv.label.split("&")[0].trim()} (${topDrv.mean.toFixed(2)}/5)`;
       document.getElementById("kpiBarrier").textContent = `${topBar[0]} (${Math.round(topBar[1]/n*100)}%)`;
 
-      // Render Charts
       renderChart("approachChart", "doughnut", approaches.map(x => x[0]), approaches.map(x => x[1]), ["#0284c7","#059669","#d97706","#7c3aed"]);
       renderChart("driversChart", "bar", driverStats.map(x => x.label.split("(")[0].trim()), driverStats.map(x => Number(x.mean.toFixed(2))), "#0284c7", { indexAxis: "y", scales: { x: { min: 0, max: 5 } } });
       renderChart("instrumentChart", "bar", instruments.map(x => x[0]), instruments.map(x => x[1]), "#059669", { scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } });
       renderChart("barrierChart", "bar", barriers.map(x => x[0]), barriers.map(x => x[1]), "#e11d48", { scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } });
 
-      // Generate Automated Analytical Findings & Ensuing Conclusions
       const sampleNote = n < 30
         ? `<p class="p-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-900"><strong>Sample Adequacy Notice:</strong> Current sample is <strong>n = ${n}</strong>. Findings below are preliminary until the target threshold of <strong>n = 30</strong> finance respondents is reached.</p>`
         : `<p class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900"><strong>Target Sample Reached (n = ${n}):</strong> The dataset meets the planned threshold for descriptive practitioner analysis.</p>`;
@@ -411,7 +439,6 @@
         </div>
       `;
 
-      // Render Qualitative Insights
       const notes = data.filter(r => r.decision_narrative && r.decision_narrative.trim().length > 0);
       document.getElementById("qualitativeList").innerHTML = notes.length === 0
         ? `<p class="text-slate-400">No open-ended narratives submitted yet.</p>`
